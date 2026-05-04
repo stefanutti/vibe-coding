@@ -1,0 +1,19 @@
+{
+  "name": "vibe-coding",
+  "version": "1.0.0",
+  "description": "TODO - Provare:   - Before I start, spin up an explore subagent to research the TBD. I want a complete picture of how it works before writing code.   - Create a master reference guide for agent teams in a folder called docs. This will be used to help you build better and more effective agent teams in the future. https://code.claude.com/docs/en/agent-teams#enable-agent-teams - Can a Skill use another Skill? - Test a Skill that calls an MCP server - Test two real parallel Agents working at the same time   - Funziona correttamente",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}
