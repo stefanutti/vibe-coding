@@ -124,59 +124,33 @@ Crea team 'motivazionale', lancia in background 3 agenti Haiku: 'pippo' (frase p
 
 
 
-claude --model claude-haiku-4-5 --dangerously-skip-permissions
 
 
-Voglio creare una piccola applicazione web locale dentro projects/vibe-dashboard
-che risponda su http://localhost:4444: una dashboard che mostra CPU e memoria
-del mio computer in tempo reale.
 
-Stack:
-- Backend: Node.js + Express
-- Frontend: HTML, CSS, JavaScript vanilla (no framework)
-- Nessun database
 
-Funzionalità:
-1. Endpoint GET /api/stats che restituisce:
-   - CPU usage (%)
-   - Numero di core
-   - RAM totale, usata, disponibile
-   - Percentuale RAM usata
-2. Frontend con due card (CPU e Memoria), barre di progresso,
-   aggiornamento automatico ogni 1 secondo via fetch
-3. Avvio con: npm install && npm start
 
-Vincoli:
-- Codice minimale, no TypeScript
-- Struttura:
-  - package.json
-  - server.js
-  - public/index.html
-  - public/style.css
-  - public/app.js
-- Usa il modulo `os` di Node
-- CPU usage calcolata sulla differenza tra due letture di os.cpus()
 
-Stile visivo:
-- Background scuro con gradient leggero
-- Card con bordi arrotondati e ombre morbide
-- Font system, accent color moderno
-- Titolo: "Local System Analytics"
-- Sottotitolo: "Realtime dashboard for this machine"
 
-Lavora in modalità team usando sub-agenti in parallelo:
-- Agente BACKEND: crea package.json, server.js con Express,
-  endpoint /api/stats e logica di raccolta metriche
-- Agente FRONTEND: crea public/index.html, public/style.css, public/app.js
-  con le due card, barre di progresso e polling ogni secondo
-- Agente QA: dopo l'integrazione, esegue npm install, avvia il server,
-  verifica che /api/stats risponda con JSON valido e che la dashboard
-  carichi senza errori in console
 
-Output finale:
-1. Struttura del progetto
-2. Conferma che l'app parte con npm start
-3. Eventuali fix applicati dal QA
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -189,6 +163,12 @@ Output finale:
 
 PRESENTAZIONE
 
+-------------
+Brainstorming
+-------------
+
+Devo fare una webapp graficamente bella e leggera per un simulatore del sistema solare che permette anche di avere info sui pianeti e sul sole
+
 -------
 Comandi
 -------
@@ -199,65 +179,51 @@ Esegui 292992 * 2 sulla calcolatrice del mac e poi alla fine chiudi l'app. Esegu
 Subagent
 --------
 
-Esegui in un subagent "MoTeSgamo" l'analisi del progetto test-java-class e stampa qui il risultato
+Esegui in un subagent "AndiamoACaccia" l'analisi del progetto test-java-class in cerca di migliorie e stampa qui il risultato
 
 ----
 Team
 ----
 
-claude --model claude-haiku-4-5 --dangerously-skip-permissions
+Create a team called "neuralflow" of 3 teammates using Haiku in tmux split panes mode:
 
+- Frontend Dev
+- Backend Dev
+- QA
 
-Voglio creare una piccola applicazione web locale dentro projects/vibe-dashboard
-che risponda su http://localhost:4444: una dashboard che mostra CPU e memoria
-del mio computer in tempo reale.
+Project path:
+projects/neuralflow/
 
-Stack:
-- Backend: Node.js + Express
-- Frontend: HTML, CSS, JavaScript vanilla (no framework)
-- Nessun database
+Goal:
+Build the smallest possible working demo for a fictional AI startup called NeuralFlow.
 
-Funzionalità:
-1. Endpoint GET /api/stats che restituisce:
-   - CPU usage (%)
-   - Numero di core
-   - RAM totale, usata, disponibile
-   - Percentuale RAM usata
-2. Frontend con due card (CPU e Memoria), barre di progresso,
-   aggiornamento automatico ogni 1 secondo via fetch
-3. Avvio con: npm install && npm start
+Frontend Dev:
+Create src/public/index.html and src/public/styles.css.
+The page should have a hero section, 3 feature cards, and a modern light theme.
+When done, message QA: "frontend complete".
 
-Vincoli:
-- Codice minimale, no TypeScript
-- Struttura:
-  - package.json
-  - server.js
-  - public/index.html
-  - public/style.css
-  - public/app.js
-- Usa il modulo `os` di Node
-- CPU usage calcolata sulla differenza tra due letture di os.cpus()
+Backend Dev:
+Create an Express server in src/server.js.
+It should serve src/public, run on port 3000, and expose GET /api/features returning 3 features.
+Run npm init -y and install express.
+When done, message QA: "backend complete".
 
-Stile visivo:
-- Background scuro con gradient leggero
-- Card con bordi arrotondati e ombre morbide
-- Font system, accent color moderno
-- Titolo: "Local System Analytics"
-- Sottotitolo: "Realtime dashboard for this machine"
+QA:
+Create tests/report.md.
+Check that:
+- src/public/index.html exists
+- src/public/styles.css exists
+- src/server.js exists
+- server uses port 3000
+- /api/features exists
+Write pass/fail results.
 
-Lavora in modalità team usando sub-agenti in parallelo:
-- Agente BACKEND: crea package.json, server.js con Express,
-  endpoint /api/stats e logica di raccolta metriche
-- Agente FRONTEND: crea public/index.html, public/style.css, public/app.js
-  con le due card, barre di progresso e polling ogni secondo
-- Agente QA: dopo l'integrazione, esegue npm install, avvia il server,
-  verifica che /api/stats risponda con JSON valido e che la dashboard
-  carichi senza errori in console
+Final deliverable:
+A working server at http://localhost:3000.
 
-Output finale:
-1. Struttura del progetto
-2. Conferma che l'app parte con npm start
-3. Eventuali fix applicati dal QA
+Run with:
+cd projects/neuralflow
+node src/server.js
 
 -----------
 Superpowers

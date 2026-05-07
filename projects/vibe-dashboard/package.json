@@ -1,0 +1,15 @@
+{
+  "name": "vibe-dashboard",
+  "version": "1.0.0",
+  "description": "Local system analytics dashboard backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

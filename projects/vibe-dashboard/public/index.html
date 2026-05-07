@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local System Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Local System Analytics</h1>
+            <p class="subtitle">Realtime dashboard for this machine</p>
+        </header>
+
+        <main class="metrics-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h2>CPU Usage</h2>
+                    <span class="unit">%</span>
+                </div>
+                <div class="metric-value" id="cpu-value">--</div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="cpu-bar" style="width: 0%"></div>
+                </div>
+                <div class="card-footer">
+                    <span id="cpu-detail">Loading...</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Memory Usage</h2>
+                    <span class="unit">%</span>
+                </div>
+                <div class="metric-value" id="memory-value">--</div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="memory-bar" style="width: 0%"></div>
+                </div>
+                <div class="card-footer">
+                    <span id="memory-detail">Loading...</span>
+                </div>
+            </div>
+        </main>
+
+        <footer class="status">
+            <span id="status-indicator" class="status-dot active"></span>
+            <span id="status-text">Connected</span>
+            <span id="last-update" class="timestamp">—</span>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
