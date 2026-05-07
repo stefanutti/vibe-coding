@@ -9,23 +9,27 @@
 <body>
 
   <!-- ── NAV ── -->
-  <nav>
-    <a class="nav-logo" href="#">Neural<span>Flow</span></a>
-    <ul>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Access</button>
-  </nav>
+  <header>
+    <nav aria-label="Primary">
+      <a class="nav-logo" href="#" aria-label="NeuralFlow home">Neural<span>Flow</span></a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Access</button>
+    </nav>
+  </header>
+
+  <main>
 
   <!-- ── HERO ── -->
-  <section id="hero">
+  <section id="hero" aria-labelledby="hero-headline">
     <div class="hero-orb hero-orb-1"></div>
     <div class="hero-orb hero-orb-2"></div>
     <div class="hero-content">
       <p class="hero-eyebrow">Intelligent Infrastructure · v2.4 Now Live</p>
-      <h1>
+      <h1 id="hero-headline">
         Build Systems<br/>
         That <span class="accent">Think</span><br/>
         <span class="outline">For Themselves</span>
@@ -57,11 +61,11 @@
   </section>
 
   <!-- ── FEATURES ── -->
-  <section id="features">
+  <section id="features" aria-labelledby="features-headline">
     <div class="features-header">
       <div>
         <p class="section-label">Capabilities</p>
-        <h2>The Engine<br/>Under Everything</h2>
+        <h2 id="features-headline">The Engine<br/>Under Everything</h2>
       </div>
       <p class="section-intro">
         Three interlocking layers give NeuralFlow its edge. Each one battle-tested at scale,
@@ -71,7 +75,7 @@
 
     <div class="features-grid" id="features-container">
       <!-- Feature 01 -->
-      <div class="feature-card">
+      <article class="feature-card">
         <p class="feature-num">01 / 03</p>
         <div class="feature-icon">
           <div class="feature-icon-bg"></div>
@@ -97,10 +101,10 @@
           node automatically — the network learns from every execution to minimize overhead.
         </p>
         <span class="feature-tag">Graph Compute</span>
-      </div>
+      </article>
 
       <!-- Feature 02 -->
-      <div class="feature-card">
+      <article class="feature-card">
         <p class="feature-num">02 / 03</p>
         <div class="feature-icon">
           <div class="feature-icon-bg"></div>
@@ -119,10 +123,10 @@
           live — anomaly detection fires before your dashboards even refresh.
         </p>
         <span class="feature-tag">Stream Processing</span>
-      </div>
+      </article>
 
       <!-- Feature 03 -->
-      <div class="feature-card">
+      <article class="feature-card">
         <p class="feature-num">03 / 03</p>
         <div class="feature-icon">
           <div class="feature-icon-bg"></div>
@@ -141,22 +145,22 @@
           model performance and applies micro-updates — no manual retraining cycles required.
         </p>
         <span class="feature-tag">AutoML Pipeline</span>
-      </div>
+      </article>
     </div>
   </section>
 
   <!-- ── PRICING ── -->
-  <section id="pricing">
+  <section id="pricing" aria-labelledby="pricing-headline">
     <p class="section-label">Pricing</p>
-    <h2>Simple. Scalable.<br/>No Surprises.</h2>
+    <h2 id="pricing-headline">Simple. Scalable.<br/>No Surprises.</h2>
     <p class="section-intro">
       Start free, scale when you're ready. Every plan includes full access to the core
       NeuralFlow engine — upgrade only for what you actually need.
     </p>
 
-    <div class="pricing-grid" id="pricing-container">
+    <div class="pricing-grid" id="pricing-container" role="list">
       <!-- Starter -->
-      <div class="pricing-card">
+      <article class="pricing-card" role="listitem">
         <p class="pricing-tier">Starter</p>
         <div class="pricing-price">
           <p class="pricing-amount">$0</p>
@@ -172,10 +176,10 @@
           <li>Public API access</li>
         </ul>
         <a href="#contact" class="pricing-cta">Get Started Free</a>
-      </div>
+      </article>
 
       <!-- Pro -->
-      <div class="pricing-card featured">
+      <article class="pricing-card featured" role="listitem">
         <span class="pricing-badge">Most Popular</span>
         <p class="pricing-tier">Pro</p>
         <div class="pricing-price">

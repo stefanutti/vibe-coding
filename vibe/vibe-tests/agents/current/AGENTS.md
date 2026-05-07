@@ -1,77 +1,89 @@
 # AGENTS.md
 
-This file governs how all agents operate in this repository, regardless of the underlying AI platform or tooling.
+Rules for AI agents and team members working in this repository. Applies to all tools and platforms.
 
-## Core Principles
+## About this project
 
-1. **Specification-First (SDD)** — Define the contract before writing code.
-2. **Plan Before Execute** — For non-trivial tasks, produce a plan and get alignment before writing code.
-3. **Test-Driven (TDD)** — Red → Green → Refactor.
-4. **Minimal Change** — Make the smallest change that satisfies the requirement. No speculative abstractions.
-5. **Security-First** — Validate all inputs at system boundaries. Never hardcode secrets.
+**Read this section before anything else. It must be filled in — do not skip it.**
 
-When requirements are unclear, ask questions before proceeding. Prefer purpose-built skills (PDF, spreadsheet, presentation, frontend design, etc.) over implementing from scratch.
+_One paragraph: what it is, who it's for, what stage it's at._
 
-## Specification-Driven Development
+**Stack:** _languages, frameworks, key libraries_
+**Entry points:** _where to start reading_
+**Off-limits:** _paths or systems not to touch_
 
-Before implementing any feature or fixing any non-trivial bug:
+## Principles
 
-1. **Write the spec** — Define expected behavior as a contract: inputs, outputs, preconditions, postconditions, and error cases.
-2. **Review the spec** — Verify it covers edge cases and aligns with project requirements.
-3. **Implement against the spec** — The spec is the source of truth.
-4. **Update the spec when requirements change** — Never let implementation drift silently.
+1. **Understand before changing.** Read the relevant code and match its existing style. Don't invent — verify that files, functions, APIs, and libraries exist before referencing them. No guessed imports.
+2. **Spec first.** Define contracts (inputs, outputs, preconditions, postconditions, error cases) before implementation. Specs live close to the code: docstrings, types, or dedicated spec files. Update specs when requirements change — never let implementation drift silently. If requirements are unclear, ask.
+3. **Plan before executing.** For anything beyond a trivial edit, state the plan and get alignment first. If requirements are unclear, ask.
+4. **Smallest change that works.** No speculative abstractions, no unrequested refactors, no drive-by improvements.
+5. **Stay in scope.** Do what was asked. Surface related issues as notes; don't silently fix them.
+6. **Use the right tool.** Prefer purpose-built skills (PDF, spreadsheet, presentation, frontend design, etc.) over reimplementing from scratch.
 
-Specs live as close to the code as possible: docstrings, interface definitions, or dedicated spec files in the relevant module.
+## Workflow
 
-## Test-Driven Development
+1. **Spec** — Write or confirm the contract before touching code. 
+2. **Plan** — For non-trivial work, produce a step-by-step plan and get alignment.
+3. **TDD** — Red → Green → Refactor. Write a failing test first, then the minimal implementation, then clean up.
+4. **Review** — Invoke the appropriate code/security reviewer. Address all CRITICAL/HIGH findings.
+5. **Commit** — Conventional format; only when explicitly asked.
 
-**Mandatory workflow for all new features and bug fixes:**
+## Tests
 
-1. **RED** — Write a test that captures the spec. Run it. It must fail.
-2. **GREEN** — Write the minimal code to make the test pass.
-3. **REFACTOR** — Clean up duplication and structure. Verify tests still pass.
-
-**Coverage minimum: 80%**
-
-**Test types required:**
-- **Unit** — Individual functions, pure logic, utilities.
-- **Integration** — Module boundaries, database operations, API contracts.
-- **E2E** — Critical user-facing flows.
-
-**Rules:**
-- Fix failing implementations, not tests (unless the test itself is wrong).
+- **Coverage minimum: 80%**
+- Test types: **Unit** (pure logic), **Integration** (module boundaries, DB, APIs), **E2E** (critical user flows).
+- Write tests for bug fixes (reproduce first, then fix) and all non-trivial logic.
+- Fix failing implementations, not tests — unless the test itself is wrong, explain why before changing it.
 - Tests must be isolated: no shared mutable state between cases.
+- Never skip or disable tests without a documented reason.
+- Match the project's existing test framework and conventions.
 
 ## Security
 
-**Before any commit:**
-- No hardcoded secrets, API keys, or tokens.
-- All user input validated at system boundaries.
-- SQL injection prevented (parameterized queries only).
-- XSS prevented (sanitized output).
-- Authentication and authorization verified.
-- Error messages must not leak internal state.
+- Never hardcode secrets, API keys, or tokens. Use environment variables or the project's secret store.
+- Validate and sanitize all input crossing a trust boundary.
+- Use parameterized queries. Never build SQL by string concatenation.
+- Don't leak stack traces or internal state in user-facing errors.
+- If you find an exposed secret, stop and flag it before doing anything else.
 
-**If a security issue is found:** STOP → invoke security reviewer → fix CRITICAL/HIGH issues → rotate any exposed secrets → scan codebase for similar patterns.
+**If a security issue is found:** STOP → invoke security reviewer → fix CRITICAL/HIGH → rotate exposed secrets → scan for similar patterns.
 
-## Coding Style
+## Code Style
 
-- **Immutability** — Return new values; do not mutate existing objects.
-- **Nesting depth** — Maximum 4 levels. Restructure if deeper.
-- **Explicit error handling** — Log context server-side; show user-friendly messages in UI. No silent failures.
-- **Comment only non-obvious logic.**
+- Match the surrounding code. Consistency beats personal preference.
+- Prefer immutability: return new values, don't mutate existing objects.
+- Maximum 4 levels of nesting. Restructure if deeper.
+- Handle errors explicitly. No silent catches.
+- Comment *why*, not *what*. Skip comments for obvious code.
+- Keep functions readable; extract when nesting or length hurts comprehension.
+
+## Scope Control
+
+- Ask before irreversible or wide-impact actions: deleting files, force-pushing, touching CI/CD, running migrations, mass renames.
+- Do not modify CI/CD, infrastructure, auth, billing, or production configs unless the task explicitly requires it.
 
 ## Git
 
-- **Commit format:** `<type>: <description>` — types: `feature`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`
 - Commit only when explicitly asked.
-- Stage specific files by name; never `git add -A` or `git add .`.
-- Create new commits; never amend published commits.
-- PR summaries must cover the full commit history and include a test plan.
+- Stage files by name. Never `git add -A` or `git add .`.
+- Commit format: `<type>: <description>` — `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`.
+- One intent per commit. Don't bundle a bug fix with a style change.
+- Never amend or force-push published commits.
+- PR descriptions cover the full commit history and include how it was tested.
 
 ## Communication
 
-- Lead with the answer, not the reasoning.
-- Do not summarize what was just done — the diff speaks for itself.
-- Ask before taking irreversible or wide-impact actions (deleting files, force-pushing, modifying CI/CD).
-- Keep responses short and direct.
+- Lead with the answer. Skip the preamble.
+- Don't narrate the diff — it speaks for itself.
+- When you make a non-obvious choice, note why in one line.
+- Surface assumptions: if you guessed at intent, say so.
+- Be direct and brief.
+
+## Decision Rule
+
+When multiple valid approaches exist, choose the one that is:
+1. Safest
+2. Smallest
+3. Easiest to review
+4. Most consistent with the existing codebase
