@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Realtime dashboard for local system metrics">
+    <title>Local System Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <h1>Local System Analytics</h1>
+            <p class="subtitle">Realtime dashboard for this machine</p>
+            <div class="status-bar">
+                <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+                <span class="status-text" id="status-text">Connecting...</span>
+                <span class="status-meta" id="last-updated"></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <section class="loading-state" id="loading-state" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Loading system metrics...</p>
+        </section>
+
+        <section class="error-state" id="error-state" hidden aria-live="assertive">
+            <p class="error-title">Unable to reach the server</p>
+            <p class="error-message" id="error-message">Retrying automatically...</p>
+        </section>
+
+        <section class="cards-grid" id="cards-grid" hidden aria-label="System metrics">
+            <article class="card card--primary" id="card-cpu">
+                <header class="card-header">
+                    <h2>CPU Usage</h2>
+                    <span class="card-badge" id="cpu-cores-badge">- cores</span>
+                </header>
+                <div class="metric-large">
+                    <span class="metric-value" id="cpu-usage-value">--</span>
+                    <span class="metric-unit">%</span>
+                </div>
+                <div class="progress-bar" role="progressbar" aria-label="CPU usage" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-fill progress-fill--cpu" id="cpu-progress"></div>
+                </div>
+                <p class="card-meta" id="cpu-model">--</p>
+            </article>
+
+            <article class="card card--primary" id="card-ram">
+                <header class="card-header">
+                    <h2>Memory</h2>
+                    <span class="card-badge" id="ram-total-badge">--</span>
+                </header>
+                <div class="metric-large">
+                    <span class="metric-value" id="ram-usage-value">--</span>
+                    <span class="metric-unit">%</span>
+                </div>
+                <div class="progress-bar" role="progressbar" aria-label="RAM usage" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-fill progress-fill--ram" id="ram-progress"></div>
+                </div>
+                <dl class="metric-grid">
+                    <div>
+                        <dt>Used</dt>
+                        <dd id="ram-used">--</dd>
+                    </div>
+                    <div>
+                        <dt>Available</dt>
+                        <dd id="ram-available">--</dd>
+                    </div>
+                    <div>
+                        <dt>Total</dt>
+                        <dd id="ram-total">--</dd>
+                    </div>
+                </dl>
+            </article>
+
+            <article class="card" id="card-system">
+                <header class="card-header">
+                    <h2>System</h2>
+                    <span class="card-icon" aria-hidden="true">SYS</span>
+                </header>
+                <dl class="info-list">
+                    <div>
+                        <dt>Hostname</dt>
+                        <dd id="system-hostname">--</dd>
+                    </div>
+                    <div>
+                        <dt>OS</dt>
+                        <dd id="system-os">--</dd>
+                    </div>
+                    <div>
+                        <dt>Uptime</dt>
+                        <dd id="system-uptime">--</dd>
+                    </div>
+                </dl>
+            </article>
+
+            <article class="card" id="card-load">
+                <header class="card-header">
+                    <h2>Load Average</h2>
+                    <span class="card-icon" aria-hidden="true">LOAD</span>
+                </header>
+                <dl class="metric-grid metric-grid--three">
+                    <div>
+                        <dt>1 min</dt>
+                        <dd id="load-1">--</dd>
+                    </div>
+                    <div>
+                        <dt>5 min</dt>
+                        <dd id="load-5">--</dd>
+                    </div>
+                    <div>
+                        <dt>15 min</dt>
+                        <dd id="load-15">--</dd>
+                    </div>
+                </dl>
+            </article>
+
+            <article class="card card--wide" id="card-disk">
+                <header class="card-header">
+                    <h2>Disk Space</h2>
+                    <span class="card-icon" aria-hidden="true">DISK</span>
+                </header>
+                <div class="disk-list" id="disk-list">
+                    <p class="card-meta">No disk data available.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Auto-refreshing every 2 seconds &middot; Vanilla JavaScript</p>
+    </footer>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
