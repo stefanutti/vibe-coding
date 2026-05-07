@@ -184,15 +184,6 @@ When working on new features or investigating complex parts of the system, use e
 3. Create a `README.md` in the project explaining what it does
 4. If it has a runnable component, document the build and run commands
 
-### Run NeuralFlow Locally
-
-```bash
-cd projects/neuralflow
-npm install
-npm start
-# Visit http://localhost:3000
-```
-
 ## Debugging Tips
 
 - Check `.claude/settings.json` if agent teams features don't seem to work
