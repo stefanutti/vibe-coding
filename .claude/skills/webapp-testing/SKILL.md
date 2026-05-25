@@ -63,7 +63,6 @@ with sync_playwright() as p:
 ```
 
 ## Reconnaissance-Then-Action Pattern
-w
 1. **Inspect rendered DOM**:
    ```python
    page.screenshot(path='/tmp/inspect.png', full_page=True)

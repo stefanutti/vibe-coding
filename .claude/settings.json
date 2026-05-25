@@ -3,10 +3,10 @@
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
   "enabledPlugins": {
-    "superpowers@superpowers-marketplace": false,
-    "superpowers-lab@superpowers-marketplace": false,
-    "context-mode@context-mode": false,
-    "claude-mem@thedotmack": false,
+    "superpowers@superpowers-marketplace": true,
+    "superpowers-lab@superpowers-marketplace": true,
+    "context-mode@context-mode": true,
+    "claude-mem@thedotmack": true,
     "frontend-design@claude-code-plugins": false
   }
 }
